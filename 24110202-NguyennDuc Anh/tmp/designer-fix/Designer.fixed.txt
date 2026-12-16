@@ -1,0 +1,560 @@
+﻿#nullable enable
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace GUI;
+
+partial class MainForm
+{
+    private System.ComponentModel.IContainer? components;
+    private TableLayoutPanel root = null!;
+    private Label title = null!;
+    private GroupBox info = null!;
+    private TableLayoutPanel fields = null!;
+    private ComboBox cboPhongBan = null!;
+    private TextBox txtMaNV = null!;
+    private TextBox txtHoTen = null!;
+    private FlowLayoutPanel gender = null!;
+    private RadioButton rdoNam = null!;
+    private RadioButton rdoNu = null!;
+    private DateTimePicker dtpNgaySinh = null!;
+    private TextBox txtDiaChi = null!;
+    private TextBox txtLuong = null!;
+    private Label lblPhongBan = null!;
+    private Label lblMaNV = null!;
+    private Label lblHoTen = null!;
+    private Label lblGioiTinh = null!;
+    private Label lblNgaySinh = null!;
+    private Label lblDiaChi = null!;
+    private Label lblLuong = null!;
+    private GroupBox functions = null!;
+    private TableLayoutPanel buttons = null!;
+    private Button btnMoi = null!;
+    private Button btnThem = null!;
+    private Button btnSua = null!;
+    private Button btnXoa = null!;
+    private Button btnTimKiem = null!;
+    private Button btnThoat = null!;
+    private GroupBox list = null!;
+    private DataGridView dgvNhanVien = null!;
+    private DataGridViewTextBoxColumn colMaNV = null!;
+    private DataGridViewTextBoxColumn colHoTen = null!;
+    private DataGridViewTextBoxColumn colGioiTinh = null!;
+    private DataGridViewTextBoxColumn colNgaySinh = null!;
+    private DataGridViewTextBoxColumn colDiaChi = null!;
+    private DataGridViewTextBoxColumn colLuong = null!;
+    private DataGridViewTextBoxColumn colPhongBan = null!;
+    private Label lblStatus = null!;
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing && components != null)
+        {
+            components.Dispose();
+        }
+        base.Dispose(disposing);
+    }
+
+    private void InitializeComponent()
+    {
+        this.components = new System.ComponentModel.Container();
+        DataGridViewCellStyle headerStyle = new DataGridViewCellStyle();
+        DataGridViewCellStyle rowStyle = new DataGridViewCellStyle();
+        DataGridViewCellStyle alternateStyle = new DataGridViewCellStyle();
+        DataGridViewCellStyle colMaNVStyle = new DataGridViewCellStyle();
+        DataGridViewCellStyle colHoTenStyle = new DataGridViewCellStyle();
+        DataGridViewCellStyle colGioiTinhStyle = new DataGridViewCellStyle();
+        DataGridViewCellStyle colNgaySinhStyle = new DataGridViewCellStyle();
+        DataGridViewCellStyle colDiaChiStyle = new DataGridViewCellStyle();
+        DataGridViewCellStyle colLuongStyle = new DataGridViewCellStyle();
+        DataGridViewCellStyle colPhongBanStyle = new DataGridViewCellStyle();
+        this.root = new TableLayoutPanel();
+        this.title = new Label();
+        this.info = new GroupBox();
+        this.fields = new TableLayoutPanel();
+        this.cboPhongBan = new ComboBox();
+        this.txtMaNV = new TextBox();
+        this.txtHoTen = new TextBox();
+        this.gender = new FlowLayoutPanel();
+        this.rdoNam = new RadioButton();
+        this.rdoNu = new RadioButton();
+        this.dtpNgaySinh = new DateTimePicker();
+        this.txtDiaChi = new TextBox();
+        this.txtLuong = new TextBox();
+        this.lblPhongBan = new Label();
+        this.lblMaNV = new Label();
+        this.lblHoTen = new Label();
+        this.lblGioiTinh = new Label();
+        this.lblNgaySinh = new Label();
+        this.lblDiaChi = new Label();
+        this.lblLuong = new Label();
+        this.functions = new GroupBox();
+        this.buttons = new TableLayoutPanel();
+        this.btnMoi = new Button();
+        this.btnThem = new Button();
+        this.btnSua = new Button();
+        this.btnXoa = new Button();
+        this.btnTimKiem = new Button();
+        this.btnThoat = new Button();
+        this.list = new GroupBox();
+        this.dgvNhanVien = new DataGridView();
+        this.colMaNV = new DataGridViewTextBoxColumn();
+        this.colHoTen = new DataGridViewTextBoxColumn();
+        this.colGioiTinh = new DataGridViewTextBoxColumn();
+        this.colNgaySinh = new DataGridViewTextBoxColumn();
+        this.colDiaChi = new DataGridViewTextBoxColumn();
+        this.colLuong = new DataGridViewTextBoxColumn();
+        this.colPhongBan = new DataGridViewTextBoxColumn();
+        this.lblStatus = new Label();
+        ((System.ComponentModel.ISupportInitialize)this.dgvNhanVien).BeginInit();
+        this.root.SuspendLayout();
+        this.info.SuspendLayout();
+        this.fields.SuspendLayout();
+        this.gender.SuspendLayout();
+        this.functions.SuspendLayout();
+        this.buttons.SuspendLayout();
+        this.list.SuspendLayout();
+        this.SuspendLayout();
+        // headerStyle
+        headerStyle.BackColor = Color.FromArgb(35, 73, 113);
+        headerStyle.ForeColor = Color.White;
+        headerStyle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        headerStyle.Padding = new Padding(0, 8, 0, 8);
+        // rowStyle
+        rowStyle.Padding = new Padding(3, 6, 3, 6);
+        rowStyle.SelectionBackColor = Color.FromArgb(216, 231, 248);
+        rowStyle.SelectionForeColor = Color.FromArgb(20, 40, 60);
+        // alternateStyle
+        alternateStyle.BackColor = Color.FromArgb(242, 246, 251);
+        // colMaNVStyle
+        colMaNVStyle.Format = "";
+        // colHoTenStyle
+        colHoTenStyle.Format = "";
+        // colGioiTinhStyle
+        colGioiTinhStyle.Format = "";
+        // colNgaySinhStyle
+        colNgaySinhStyle.Format = "dd/MM/yyyy";
+        // colDiaChiStyle
+        colDiaChiStyle.Format = "";
+        colDiaChiStyle.WrapMode = DataGridViewTriState.True;
+        // colLuongStyle
+        colLuongStyle.Format = "#,##0.##";
+        colLuongStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+        // colPhongBanStyle
+        colPhongBanStyle.Format = "";
+        // this.root
+        this.root.Name = "root";
+        this.root.Dock = DockStyle.Fill;
+        this.root.Padding = new Padding(24, 12, 24, 14);
+        this.root.ColumnCount = 2;
+        this.root.RowCount = 4;
+        this.root.Size = new Size(1250, 700);
+        this.root.TabIndex = 0;
+        // this.title
+        this.title.Name = "title";
+        this.title.Text = "QUẢN LÝ NHÂN VIÊN THEO PHÒNG BAN";
+        this.title.Dock = DockStyle.Fill;
+        this.title.TextAlign = ContentAlignment.MiddleCenter;
+        this.title.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+        this.title.ForeColor = Color.FromArgb(27, 63, 103);
+        // this.info
+        this.info.Name = "info";
+        this.info.Text = "Thông tin nhân viên";
+        this.info.Dock = DockStyle.Fill;
+        this.info.Padding = new Padding(16, 20, 16, 12);
+        this.info.TabIndex = 0;
+        // this.fields
+        this.fields.Name = "fields";
+        this.fields.Dock = DockStyle.Fill;
+        this.fields.ColumnCount = 4;
+        this.fields.RowCount = 4;
+        // this.cboPhongBan
+        this.cboPhongBan.Name = "cboPhongBan";
+        this.cboPhongBan.Dock = DockStyle.Fill;
+        this.cboPhongBan.DropDownStyle = ComboBoxStyle.DropDownList;
+        this.cboPhongBan.TabIndex = 0;
+        this.cboPhongBan.AccessibleName = "Phòng ban";
+        // this.txtMaNV
+        this.txtMaNV.Name = "txtMaNV";
+        this.txtMaNV.Dock = DockStyle.Fill;
+        this.txtMaNV.MaxLength = 20;
+        this.txtMaNV.TabIndex = 1;
+        // this.txtHoTen
+        this.txtHoTen.Name = "txtHoTen";
+        this.txtHoTen.Dock = DockStyle.Fill;
+        this.txtHoTen.MaxLength = 100;
+        this.txtHoTen.TabIndex = 2;
+        // this.gender
+        this.gender.Name = "gender";
+        this.gender.Dock = DockStyle.Fill;
+        this.gender.TabIndex = 3;
+        // this.rdoNam
+        this.rdoNam.Name = "rdoNam";
+        this.rdoNam.Text = "Nam";
+        this.rdoNam.AutoSize = true;
+        this.rdoNam.Checked = true;
+        this.rdoNam.TabIndex = 0;
+        this.rdoNam.TabStop = true;
+        // this.rdoNu
+        this.rdoNu.Name = "rdoNu";
+        this.rdoNu.Text = "Nữ";
+        this.rdoNu.AutoSize = true;
+        this.rdoNu.TabIndex = 1;
+        // this.dtpNgaySinh
+        this.dtpNgaySinh.Name = "dtpNgaySinh";
+        this.dtpNgaySinh.Dock = DockStyle.Fill;
+        this.dtpNgaySinh.Format = DateTimePickerFormat.Custom;
+        this.dtpNgaySinh.CustomFormat = "dd/MM/yyyy";
+        this.dtpNgaySinh.Value = new DateTime(2000, 1, 1);
+        this.dtpNgaySinh.TabIndex = 4;
+        // this.txtDiaChi
+        this.txtDiaChi.Name = "txtDiaChi";
+        this.txtDiaChi.Dock = DockStyle.Fill;
+        this.txtDiaChi.MaxLength = 200;
+        this.txtDiaChi.TabIndex = 5;
+        // this.txtLuong
+        this.txtLuong.Name = "txtLuong";
+        this.txtLuong.Dock = DockStyle.Fill;
+        this.txtLuong.MaxLength = 25;
+        this.txtLuong.TabIndex = 6;
+        this.txtLuong.PlaceholderText = "Ví dụ: 8.500.000";
+        // this.lblPhongBan
+        this.lblPhongBan.Name = "lblPhongBan";
+        this.lblPhongBan.Text = "Phòng ban:";
+        this.lblPhongBan.Dock = DockStyle.Fill;
+        this.lblPhongBan.TextAlign = ContentAlignment.TopLeft;
+        this.lblPhongBan.Padding = new Padding(0, 6, 0, 0);
+        this.lblPhongBan.AutoSize = true;
+        // this.cboPhongBan
+        this.cboPhongBan.Margin = new Padding(3, 3, 14, 3);
+        // this.lblMaNV
+        this.lblMaNV.Name = "lblMaNV";
+        this.lblMaNV.Text = "Mã nhân viên:";
+        this.lblMaNV.Dock = DockStyle.Fill;
+        this.lblMaNV.TextAlign = ContentAlignment.TopLeft;
+        this.lblMaNV.Padding = new Padding(0, 6, 0, 0);
+        this.lblMaNV.AutoSize = true;
+        // this.txtMaNV
+        this.txtMaNV.Margin = new Padding(3, 3, 14, 3);
+        // this.lblHoTen
+        this.lblHoTen.Name = "lblHoTen";
+        this.lblHoTen.Text = "Họ và tên:";
+        this.lblHoTen.Dock = DockStyle.Fill;
+        this.lblHoTen.TextAlign = ContentAlignment.TopLeft;
+        this.lblHoTen.Padding = new Padding(0, 6, 0, 0);
+        this.lblHoTen.AutoSize = true;
+        // this.txtHoTen
+        this.txtHoTen.Margin = new Padding(3, 3, 14, 3);
+        // this.lblGioiTinh
+        this.lblGioiTinh.Name = "lblGioiTinh";
+        this.lblGioiTinh.Text = "Giới tính:";
+        this.lblGioiTinh.Dock = DockStyle.Fill;
+        this.lblGioiTinh.TextAlign = ContentAlignment.TopLeft;
+        this.lblGioiTinh.Padding = new Padding(0, 6, 0, 0);
+        this.lblGioiTinh.AutoSize = true;
+        // this.gender
+        this.gender.Margin = new Padding(3, 3, 14, 3);
+        // this.lblNgaySinh
+        this.lblNgaySinh.Name = "lblNgaySinh";
+        this.lblNgaySinh.Text = "Ngày sinh:";
+        this.lblNgaySinh.Dock = DockStyle.Fill;
+        this.lblNgaySinh.TextAlign = ContentAlignment.TopLeft;
+        this.lblNgaySinh.Padding = new Padding(0, 6, 0, 0);
+        this.lblNgaySinh.AutoSize = true;
+        // this.dtpNgaySinh
+        this.dtpNgaySinh.Margin = new Padding(3, 3, 14, 3);
+        // this.lblDiaChi
+        this.lblDiaChi.Name = "lblDiaChi";
+        this.lblDiaChi.Text = "Địa chỉ:";
+        this.lblDiaChi.Dock = DockStyle.Fill;
+        this.lblDiaChi.TextAlign = ContentAlignment.TopLeft;
+        this.lblDiaChi.Padding = new Padding(0, 6, 0, 0);
+        this.lblDiaChi.AutoSize = true;
+        // this.txtDiaChi
+        this.txtDiaChi.Margin = new Padding(3, 3, 14, 3);
+        // this.lblLuong
+        this.lblLuong.Name = "lblLuong";
+        this.lblLuong.Text = "Lương (VNĐ):";
+        this.lblLuong.Dock = DockStyle.Fill;
+        this.lblLuong.TextAlign = ContentAlignment.TopLeft;
+        this.lblLuong.Padding = new Padding(0, 6, 0, 0);
+        this.lblLuong.AutoSize = true;
+        // this.txtLuong
+        this.txtLuong.Margin = new Padding(3, 3, 14, 3);
+        // this.functions
+        this.functions.Name = "functions";
+        this.functions.Text = "Chức năng";
+        this.functions.Dock = DockStyle.Fill;
+        this.functions.Padding = new Padding(12, 20, 12, 12);
+        this.functions.TabIndex = 1;
+        this.functions.Margin = new Padding(14, 3, 3, 3);
+        // this.buttons
+        this.buttons.Name = "buttons";
+        this.buttons.Dock = DockStyle.Top;
+        this.buttons.AutoSize = false;
+        this.buttons.Size = new Size(140, 324);
+        this.buttons.ColumnCount = 1;
+        this.buttons.RowCount = 6;
+        this.buttons.GrowStyle = TableLayoutPanelGrowStyle.FixedSize;
+        // this.btnMoi
+        this.btnMoi.Name = "btnMoi";
+        this.btnMoi.Text = "▣  Mới";
+        this.btnMoi.Size = new Size(140, 42);
+        this.btnMoi.Dock = DockStyle.Top;
+        this.btnMoi.Margin = new Padding(0, 0, 0, 12);
+        this.btnMoi.FlatStyle = FlatStyle.Flat;
+        this.btnMoi.BackColor = Color.White;
+        this.btnMoi.ForeColor = Color.FromArgb(27, 63, 103);
+        this.btnMoi.TabIndex = 0;
+        this.btnMoi.TextAlign = ContentAlignment.MiddleLeft;
+        this.btnMoi.Padding = new Padding(8, 0, 0, 0);
+        // this.btnThem
+        this.btnThem.Name = "btnThem";
+        this.btnThem.Text = "+  Thêm";
+        this.btnThem.Size = new Size(140, 42);
+        this.btnThem.Dock = DockStyle.Top;
+        this.btnThem.Margin = new Padding(0, 0, 0, 12);
+        this.btnThem.FlatStyle = FlatStyle.Flat;
+        this.btnThem.BackColor = Color.White;
+        this.btnThem.ForeColor = Color.FromArgb(27, 63, 103);
+        this.btnThem.TabIndex = 1;
+        this.btnThem.TextAlign = ContentAlignment.MiddleLeft;
+        this.btnThem.Padding = new Padding(8, 0, 0, 0);
+        // this.btnSua
+        this.btnSua.Name = "btnSua";
+        this.btnSua.Text = "✎  Sửa";
+        this.btnSua.Size = new Size(140, 42);
+        this.btnSua.Dock = DockStyle.Top;
+        this.btnSua.Margin = new Padding(0, 0, 0, 12);
+        this.btnSua.FlatStyle = FlatStyle.Flat;
+        this.btnSua.BackColor = Color.White;
+        this.btnSua.ForeColor = Color.FromArgb(27, 63, 103);
+        this.btnSua.TabIndex = 2;
+        this.btnSua.TextAlign = ContentAlignment.MiddleLeft;
+        this.btnSua.Padding = new Padding(8, 0, 0, 0);
+        // this.btnXoa
+        this.btnXoa.Name = "btnXoa";
+        this.btnXoa.Text = "×  Xóa";
+        this.btnXoa.Size = new Size(140, 42);
+        this.btnXoa.Dock = DockStyle.Top;
+        this.btnXoa.Margin = new Padding(0, 0, 0, 12);
+        this.btnXoa.FlatStyle = FlatStyle.Flat;
+        this.btnXoa.BackColor = Color.White;
+        this.btnXoa.ForeColor = Color.FromArgb(27, 63, 103);
+        this.btnXoa.TabIndex = 3;
+        this.btnXoa.TextAlign = ContentAlignment.MiddleLeft;
+        this.btnXoa.Padding = new Padding(8, 0, 0, 0);
+        // this.btnTimKiem
+        this.btnTimKiem.Name = "btnTimKiem";
+        this.btnTimKiem.Text = "⌕  Tìm kiếm";
+        this.btnTimKiem.Size = new Size(140, 42);
+        this.btnTimKiem.Dock = DockStyle.Top;
+        this.btnTimKiem.Margin = new Padding(0, 0, 0, 12);
+        this.btnTimKiem.FlatStyle = FlatStyle.Flat;
+        this.btnTimKiem.BackColor = Color.White;
+        this.btnTimKiem.ForeColor = Color.FromArgb(27, 63, 103);
+        this.btnTimKiem.TabIndex = 4;
+        this.btnTimKiem.TextAlign = ContentAlignment.MiddleLeft;
+        this.btnTimKiem.Padding = new Padding(8, 0, 0, 0);
+        // this.btnThoat
+        this.btnThoat.Name = "btnThoat";
+        this.btnThoat.Text = "⏻  Thoát";
+        this.btnThoat.Size = new Size(140, 42);
+        this.btnThoat.Dock = DockStyle.Top;
+        this.btnThoat.Margin = new Padding(0, 0, 0, 12);
+        this.btnThoat.FlatStyle = FlatStyle.Flat;
+        this.btnThoat.BackColor = Color.White;
+        this.btnThoat.ForeColor = Color.FromArgb(27, 63, 103);
+        this.btnThoat.TabIndex = 5;
+        this.btnThoat.TextAlign = ContentAlignment.MiddleLeft;
+        this.btnThoat.Padding = new Padding(8, 0, 0, 0);
+        // this.list
+        this.list.Name = "list";
+        this.list.Text = "Danh sách nhân viên";
+        this.list.Dock = DockStyle.Fill;
+        this.list.Padding = new Padding(10, 22, 10, 10);
+        this.list.TabIndex = 2;
+        this.list.Margin = new Padding(3, 14, 3, 3);
+        // this.dgvNhanVien
+        this.dgvNhanVien.Name = "dgvNhanVien";
+        this.dgvNhanVien.Dock = DockStyle.Fill;
+        this.dgvNhanVien.AutoGenerateColumns = false;
+        this.dgvNhanVien.ReadOnly = true;
+        this.dgvNhanVien.AllowUserToAddRows = false;
+        this.dgvNhanVien.AllowUserToDeleteRows = false;
+        this.dgvNhanVien.AllowUserToResizeRows = false;
+        this.dgvNhanVien.MultiSelect = false;
+        this.dgvNhanVien.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+        this.dgvNhanVien.BackgroundColor = Color.White;
+        this.dgvNhanVien.BorderStyle = BorderStyle.None;
+        this.dgvNhanVien.RowHeadersWidth = 28;
+        this.dgvNhanVien.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        this.dgvNhanVien.EnableHeadersVisualStyles = false;
+        this.dgvNhanVien.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+        this.dgvNhanVien.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+        this.dgvNhanVien.TabIndex = 0;
+        // this.colMaNV
+        this.colMaNV.Name = "colMaNV";
+        this.colMaNV.DataPropertyName = "MaNV";
+        this.colMaNV.HeaderText = "Mã NV";
+        this.colMaNV.FillWeight = 65F;
+        this.colMaNV.MinimumWidth = 65;
+        this.colMaNV.ReadOnly = true;
+        this.colMaNV.SortMode = DataGridViewColumnSortMode.NotSortable;
+        // this.colMaNV
+        this.colMaNV.DefaultCellStyle = colMaNVStyle;
+        // this.colHoTen
+        this.colHoTen.Name = "colHoTen";
+        this.colHoTen.DataPropertyName = "HoTen";
+        this.colHoTen.HeaderText = "Họ và tên";
+        this.colHoTen.FillWeight = 150F;
+        this.colHoTen.MinimumWidth = 130;
+        this.colHoTen.ReadOnly = true;
+        this.colHoTen.SortMode = DataGridViewColumnSortMode.NotSortable;
+        // this.colHoTen
+        this.colHoTen.DefaultCellStyle = colHoTenStyle;
+        // this.colGioiTinh
+        this.colGioiTinh.Name = "colGioiTinh";
+        this.colGioiTinh.DataPropertyName = "GioiTinhText";
+        this.colGioiTinh.HeaderText = "Giới tính";
+        this.colGioiTinh.FillWeight = 90F;
+        this.colGioiTinh.MinimumWidth = 85;
+        this.colGioiTinh.ReadOnly = true;
+        this.colGioiTinh.SortMode = DataGridViewColumnSortMode.NotSortable;
+        // this.colGioiTinh
+        this.colGioiTinh.DefaultCellStyle = colGioiTinhStyle;
+        // this.colNgaySinh
+        this.colNgaySinh.Name = "colNgaySinh";
+        this.colNgaySinh.DataPropertyName = "NgaySinh";
+        this.colNgaySinh.HeaderText = "Ngày sinh";
+        this.colNgaySinh.FillWeight = 95F;
+        this.colNgaySinh.MinimumWidth = 90;
+        this.colNgaySinh.ReadOnly = true;
+        this.colNgaySinh.SortMode = DataGridViewColumnSortMode.NotSortable;
+        // this.colNgaySinh
+        this.colNgaySinh.DefaultCellStyle = colNgaySinhStyle;
+        // this.colDiaChi
+        this.colDiaChi.Name = "colDiaChi";
+        this.colDiaChi.DataPropertyName = "DiaChi";
+        this.colDiaChi.HeaderText = "Địa chỉ";
+        this.colDiaChi.FillWeight = 210F;
+        this.colDiaChi.MinimumWidth = 140;
+        this.colDiaChi.ReadOnly = true;
+        this.colDiaChi.SortMode = DataGridViewColumnSortMode.NotSortable;
+        // this.colDiaChi
+        this.colDiaChi.DefaultCellStyle = colDiaChiStyle;
+        // this.colLuong
+        this.colLuong.Name = "colLuong";
+        this.colLuong.DataPropertyName = "Luong";
+        this.colLuong.HeaderText = "Lương";
+        this.colLuong.FillWeight = 100F;
+        this.colLuong.MinimumWidth = 95;
+        this.colLuong.ReadOnly = true;
+        this.colLuong.SortMode = DataGridViewColumnSortMode.NotSortable;
+        // this.colLuong
+        this.colLuong.DefaultCellStyle = colLuongStyle;
+        // this.colPhongBan
+        this.colPhongBan.Name = "colPhongBan";
+        this.colPhongBan.DataPropertyName = "TenPB";
+        this.colPhongBan.HeaderText = "Phòng ban";
+        this.colPhongBan.FillWeight = 145F;
+        this.colPhongBan.MinimumWidth = 130;
+        this.colPhongBan.ReadOnly = true;
+        this.colPhongBan.SortMode = DataGridViewColumnSortMode.NotSortable;
+        // this.colPhongBan
+        this.colPhongBan.DefaultCellStyle = colPhongBanStyle;
+        // this.dgvNhanVien
+        this.dgvNhanVien.ColumnHeadersDefaultCellStyle = headerStyle;
+        this.dgvNhanVien.DefaultCellStyle = rowStyle;
+        this.dgvNhanVien.AlternatingRowsDefaultCellStyle = alternateStyle;
+        // this.lblStatus
+        this.lblStatus.Name = "lblStatus";
+        this.lblStatus.Text = "Đang nạp dữ liệu…";
+        this.lblStatus.Dock = DockStyle.Fill;
+        this.lblStatus.TextAlign = ContentAlignment.BottomLeft;
+        this.lblStatus.ForeColor = Color.FromArgb(90, 105, 120);
+        this.lblStatus.Font = new Font("Segoe UI", 9F);
+        this.root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        this.root.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 176F));
+        this.root.RowStyles.Add(new RowStyle(SizeType.Absolute, 76F));
+        this.root.RowStyles.Add(new RowStyle(SizeType.Absolute, 244F));
+        this.root.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        this.root.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
+        this.root.Controls.Add(this.title, 0, 0);
+        this.root.SetColumnSpan(this.title, 2);
+        this.root.Controls.Add(this.info, 0, 1);
+        this.fields.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 130F));
+        this.fields.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 53F));
+        this.fields.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 125F));
+        this.fields.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 47F));
+        this.fields.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
+        this.fields.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
+        this.fields.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
+        this.fields.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
+        this.info.Controls.Add(this.fields);
+        this.gender.Controls.Add(this.rdoNam);
+        this.gender.Controls.Add(this.rdoNu);
+        this.fields.Controls.Add(this.lblPhongBan, 0, 0);
+        this.fields.Controls.Add(this.cboPhongBan, 1, 0);
+        this.fields.Controls.Add(this.lblMaNV, 0, 1);
+        this.fields.Controls.Add(this.txtMaNV, 1, 1);
+        this.fields.Controls.Add(this.lblHoTen, 0, 2);
+        this.fields.Controls.Add(this.txtHoTen, 1, 2);
+        this.fields.Controls.Add(this.lblGioiTinh, 0, 3);
+        this.fields.Controls.Add(this.gender, 1, 3);
+        this.fields.Controls.Add(this.lblNgaySinh, 2, 0);
+        this.fields.Controls.Add(this.dtpNgaySinh, 3, 0);
+        this.fields.Controls.Add(this.lblDiaChi, 2, 1);
+        this.fields.Controls.Add(this.txtDiaChi, 3, 1);
+        this.fields.Controls.Add(this.lblLuong, 2, 2);
+        this.fields.Controls.Add(this.txtLuong, 3, 2);
+        this.root.Controls.Add(this.functions, 1, 1);
+        this.root.SetRowSpan(this.functions, 2);
+        this.buttons.RowStyles.Add(new RowStyle(SizeType.Absolute, 54F));
+        this.buttons.RowStyles.Add(new RowStyle(SizeType.Absolute, 54F));
+        this.buttons.RowStyles.Add(new RowStyle(SizeType.Absolute, 54F));
+        this.buttons.RowStyles.Add(new RowStyle(SizeType.Absolute, 54F));
+        this.buttons.RowStyles.Add(new RowStyle(SizeType.Absolute, 54F));
+        this.buttons.RowStyles.Add(new RowStyle(SizeType.Absolute, 54F));
+        this.buttons.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        this.functions.Controls.Add(this.buttons);
+        this.buttons.Controls.Add(this.btnMoi, 0, 0);
+        this.buttons.Controls.Add(this.btnThem, 0, 1);
+        this.buttons.Controls.Add(this.btnSua, 0, 2);
+        this.buttons.Controls.Add(this.btnXoa, 0, 3);
+        this.buttons.Controls.Add(this.btnTimKiem, 0, 4);
+        this.buttons.Controls.Add(this.btnThoat, 0, 5);
+        this.root.Controls.Add(this.list, 0, 2);
+        this.list.Controls.Add(this.dgvNhanVien);
+        this.dgvNhanVien.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { this.colMaNV, this.colHoTen, this.colGioiTinh, this.colNgaySinh, this.colDiaChi, this.colLuong, this.colPhongBan });
+        this.root.Controls.Add(this.lblStatus, 0, 3);
+        this.root.SetColumnSpan(this.lblStatus, 2);
+        this.AutoScaleDimensions = new SizeF(96F, 96F);
+        this.AutoScaleMode = AutoScaleMode.Dpi;
+        this.ClientSize = new Size(1250, 700);
+        this.MinimumSize = new Size(1150, 680);
+        this.Font = new Font("Segoe UI", 10F);
+        this.BackColor = Color.FromArgb(245, 247, 251);
+        this.Name = "MainForm";
+        this.Text = "Quản lý nhân viên – 24110202 – Nguyễn Đức Anh";
+        this.StartPosition = FormStartPosition.CenterScreen;
+        this.Controls.Add(this.root);
+        ((System.ComponentModel.ISupportInitialize)this.dgvNhanVien).EndInit();
+        this.list.ResumeLayout(false);
+        this.list.PerformLayout();
+        this.buttons.ResumeLayout(false);
+        this.buttons.PerformLayout();
+        this.functions.ResumeLayout(false);
+        this.functions.PerformLayout();
+        this.gender.ResumeLayout(false);
+        this.gender.PerformLayout();
+        this.fields.ResumeLayout(false);
+        this.fields.PerformLayout();
+        this.info.ResumeLayout(false);
+        this.info.PerformLayout();
+        this.root.ResumeLayout(false);
+        this.root.PerformLayout();
+        this.ResumeLayout(false);
+    }
+}

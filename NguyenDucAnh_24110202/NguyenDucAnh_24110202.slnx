@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="NguyenDucAnh_24110202.BUS/NguyenDucAnh_24110202.BUS.csproj" />
+  <Project Path="NguyenDucAnh_24110202.DAL/NguyenDucAnh_24110202.DAL.csproj" />
+  <Project Path="NguyenDucAnh_24110202.Entity/NguyenDucAnh_24110202.Entity.csproj" />
+  <Project Path="NguyenDucAnh_24110202/NguyenDucAnh_24110202.csproj" />
+</Solution>

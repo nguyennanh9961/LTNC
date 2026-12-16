@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Entity/Entity.csproj" />
+    <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="8.0.3" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.22" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.22"><PrivateAssets>all</PrivateAssets></PackageReference>
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.1" />
+    <None Include="../GUI/App.config" Link="App.config" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

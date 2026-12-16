@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../BLL/BLL.csproj" />
+    <ProjectReference Include="../DAL/DAL.csproj" />
+    <None Include="../GUI/App.config" Link="App.config" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
