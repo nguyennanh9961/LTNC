@@ -1,3 +1,4 @@
+// [UI] [DI] [ASYNC] [EVENT] [CN3] Form quản lý Khách hàng & xem Lịch sử thuê đa bảng (4 thực thể)
 using EquipmentRental.Business.DTOs;
 using EquipmentRental.Business.Interfaces;
 using EquipmentRental.UI.Helpers;
@@ -7,223 +8,132 @@ namespace EquipmentRental.UI.Forms
 {
     public partial class frmCustomer : Form
     {
-        private readonly ICustomerService _customerService = null!;
+        private readonly ICustomerService _customerService = null!; // Service nghiệp vụ khách hàng [DI]
+        private int? _selectedId; // ID khách hàng đang chọn (null = chế độ thêm mới)
+        private bool _isLoading; // Cờ chặn SelectionChanged chạy chồng khi đang bind DataSource
 
-        private int? _selectedCustomerId;
-        private bool _isLoading;
+        public frmCustomer() => InitializeComponent(); // Constructor rỗng cho WinForms Designer
 
-        public frmCustomer()
-        {
-            InitializeComponent();
-        }
-
-        [ActivatorUtilitiesConstructor]
+        [ActivatorUtilitiesConstructor] // Constructor được DI Container gọi [DI]
         public frmCustomer(ICustomerService customerService)
         {
             _customerService = customerService;
             InitializeComponent();
-
-            if (!AsyncUiHelper.IsInDesignMode(this))
-            {
-                UiTheme.EnableDoubleBuffering(dgvCustomers);
-                UiTheme.EnableDoubleBuffering(dgvRentalHistory);
-                dgvCustomers.AutoGenerateColumns = false;
-                dgvRentalHistory.AutoGenerateColumns = false;
-            }
+            if (!AsyncUiHelper.IsInDesignMode(this)) UiTheme.InitGrids(dgvCustomers, dgvRentalHistory); // Cấu hình 2 lưới
         }
 
-        private async void frmCustomer_Load(object? sender, EventArgs e)
+        private async void frmCustomer_Load(object? sender, EventArgs e) // [EVENT] [ASYNC] Nạp danh sách khách hàng lúc mở form
         {
-            if (AsyncUiHelper.IsInDesignMode(this) || _customerService == null) return;
-            await AsyncUiHelper.RunAsync(this, LoadCustomersAsync);
+            if (!AsyncUiHelper.IsInDesignMode(this) && _customerService != null)
+                await AsyncUiHelper.RunAsync(this, LoadCustomersAsync);
         }
 
-        private async Task LoadCustomersAsync()
+        private async Task LoadCustomersAsync() // Tải danh sách khách hàng & lịch sử của khách đầu tiên
         {
             _isLoading = true;
             try
             {
-                List<CustomerDto> customers = await _customerService.GetAllAsync(txtSearchCustomer.Text);
-                dgvCustomers.DataSource = customers;
-                lblCusGridTitle.Text = $"Danh sách Khách hàng ({customers.Count})";
+                var list = await _customerService.GetAllAsync(txtSearchCustomer.Text);
+                dgvCustomers.DataSource = list;
+                lblCusGridTitle.Text = $"Danh sách Khách hàng ({list.Count})";
             }
-            finally
-            {
-                _isLoading = false;
-            }
+            finally { _isLoading = false; }
 
-            if (dgvCustomers.CurrentRow?.DataBoundItem is CustomerDto selected)
+            if (dgvCustomers.CurrentRow?.DataBoundItem is CustomerDto c) // Có khách đang chọn -> đổ editor + nạp lịch sử
             {
-                PopulateEditor(selected);
-                await LoadHistoryAsync(selected);
+                PopulateEditor(c);
+                await LoadHistoryAsync(c);
             }
-            else
+            else // Không có kết quả tìm kiếm -> xóa lưới lịch sử
             {
                 dgvRentalHistory.DataSource = Array.Empty<CustomerRentalHistoryDto>();
                 lblHistoryHeader.Text = "Lịch sử thuê thiết bị của khách hàng";
             }
         }
 
-        private void PopulateEditor(CustomerDto customer)
+        private void PopulateEditor(CustomerDto c) // Đổ thông tin khách lên ô nhập
         {
             errProvider.Clear();
-            _selectedCustomerId = customer.CustomerId;
-            txtFullName.Text = customer.FullName;
-            txtPhone.Text = customer.Phone;
-            txtIdentityCard.Text = customer.IdentityCard;
-            txtAddress.Text = customer.Address ?? string.Empty;
+            _selectedId = c.CustomerId;
+            txtFullName.Text = c.FullName;
+            txtPhone.Text = c.Phone;
+            txtIdentityCard.Text = c.IdentityCard;
+            txtAddress.Text = c.Address ?? "";
         }
 
-        private async Task LoadHistoryAsync(CustomerDto customer)
+        private async Task LoadHistoryAsync(CustomerDto c) // [CN3] Nạp lịch sử thuê nối 4 bảng xuống lưới dưới
         {
-            List<CustomerRentalHistoryDto> history = await _customerService.GetCustomerRentalHistoryAsync(customer.CustomerId);
-            dgvRentalHistory.DataSource = history;
-            lblHistoryHeader.Text = $"Lịch sử thuê thiết bị của '{customer.FullName}' ({history.Count} phiếu thuê)";
+            var hist = await _customerService.GetCustomerRentalHistoryAsync(c.CustomerId);
+            dgvRentalHistory.DataSource = hist;
+            lblHistoryHeader.Text = $"Lịch sử thuê thiết bị của '{c.FullName}' ({hist.Count} phiếu thuê)";
         }
 
-        private async void dgvCustomers_SelectionChanged(object? sender, EventArgs e)
-        {
-            if (_isLoading || dgvCustomers.CurrentRow?.DataBoundItem is not CustomerDto selected) return;
-            PopulateEditor(selected);
-            await AsyncUiHelper.RunAsync(this, () => LoadHistoryAsync(selected));
-        }
-
-        private void ClearCustomerForm()
+        private void ClearForm() // Xóa trắng form để thêm khách mới
         {
             errProvider.Clear();
-            _selectedCustomerId = null;
-            txtFullName.Clear();
-            txtPhone.Clear();
-            txtIdentityCard.Clear();
-            txtAddress.Clear();
+            _selectedId = null;
+            txtFullName.Clear(); txtPhone.Clear(); txtIdentityCard.Clear(); txtAddress.Clear();
             txtFullName.Focus();
         }
 
-        private CustomerDto ReadCustomerForm()
+        private CustomerDto ReadForm(int id) => new() // Gom dữ liệu từ ô nhập -> CustomerDto
         {
-            return new CustomerDto
-            {
-                CustomerId = _selectedCustomerId ?? 0,
-                FullName = txtFullName.Text,
-                Phone = txtPhone.Text,
-                IdentityCard = txtIdentityCard.Text,
-                Address = txtAddress.Text
-            };
-        }
+            CustomerId = id, FullName = txtFullName.Text, Phone = txtPhone.Text,
+            IdentityCard = txtIdentityCard.Text, Address = txtAddress.Text
+        };
 
-        private void ApplyFieldErrors(ServiceResult result)
-        {
-            errProvider.Clear();
-            if (result.FieldErrors.TryGetValue("FullName", out string? nameErr)) errProvider.SetError(txtFullName, nameErr);
-            if (result.FieldErrors.TryGetValue("Phone", out string? phoneErr)) errProvider.SetError(txtPhone, phoneErr);
-            if (result.FieldErrors.TryGetValue("IdentityCard", out string? cccdErr)) errProvider.SetError(txtIdentityCard, cccdErr);
-        }
-
-        private async void btnCusAdd_Click(object? sender, EventArgs e)
-        {
-            await AsyncUiHelper.RunAsync(this, async () =>
+        // --- Helper dùng chung cho Thêm / Sửa / Xóa khách hàng ---
+        private Task RunCrudAsync(Func<Task<ServiceResult>> op, bool clearOnOk, string failTitle) =>
+            AsyncUiHelper.RunAsync(this, async () =>
             {
-                CustomerDto dto = ReadCustomerForm();
-                dto.CustomerId = 0;
-                ServiceResult<CustomerDto> result = await _customerService.CreateAsync(dto);
-                if (!result.Success)
+                var res = await op();
+                if (!res.Success)
                 {
-                    ApplyFieldErrors(result);
-                    MessageBox.Show(this, result.Message, "Kiểm tra dữ liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    UiTheme.ApplyErrors(errProvider, res, ("FullName", txtFullName), ("Phone", txtPhone), ("IdentityCard", txtIdentityCard));
+                    UiTheme.Msg(this, res.Message, failTitle, MessageBoxIcon.Warning);
                     return;
                 }
-
-                await LoadCustomersAsync();
-                ClearCustomerForm();
-                MessageBox.Show(this, result.Message, "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                await LoadCustomersAsync(); // Tải lại danh sách
+                if (clearOnOk) ClearForm();
+                UiTheme.Msg(this, res.Message, "Thành công");
             }, btnCusAdd, btnCusUpdate, btnCusDelete);
+
+        // --- [EVENT] Chọn khách hàng -> cập nhật form & nạp lịch sử thuê bất đồng bộ ---
+        private async void dgvCustomers_SelectionChanged(object? sender, EventArgs e)
+        {
+            if (_isLoading || dgvCustomers.CurrentRow?.DataBoundItem is not CustomerDto c) return;
+            PopulateEditor(c);
+            await AsyncUiHelper.RunAsync(this, () => LoadHistoryAsync(c));
         }
+
+        private async void btnCusAdd_Click(object? sender, EventArgs e) =>
+            await RunCrudAsync(async () => await _customerService.CreateAsync(ReadForm(0)), true, "Kiểm tra dữ liệu");
 
         private async void btnCusUpdate_Click(object? sender, EventArgs e)
         {
-            if (!_selectedCustomerId.HasValue)
-            {
-                MessageBox.Show(this, "Vui lòng chọn khách hàng cần cập nhật.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-
-            await AsyncUiHelper.RunAsync(this, async () =>
-            {
-                CustomerDto dto = ReadCustomerForm();
-                ServiceResult<CustomerDto> result = await _customerService.UpdateAsync(dto);
-                if (!result.Success)
-                {
-                    ApplyFieldErrors(result);
-                    MessageBox.Show(this, result.Message, "Kiểm tra dữ liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                await LoadCustomersAsync();
-                MessageBox.Show(this, result.Message, "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }, btnCusAdd, btnCusUpdate, btnCusDelete);
+            if (!_selectedId.HasValue) { UiTheme.Msg(this, "Vui lòng chọn khách hàng cần cập nhật.", "Thông báo"); return; }
+            await RunCrudAsync(async () => await _customerService.UpdateAsync(ReadForm(_selectedId.Value)), false, "Kiểm tra dữ liệu");
         }
 
         private async void btnCusDelete_Click(object? sender, EventArgs e)
         {
-            if (!_selectedCustomerId.HasValue)
-            {
-                MessageBox.Show(this, "Vui lòng chọn khách hàng cần xóa.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-
-            if (MessageBox.Show(
-                    this,
-                    $"Bạn có chắc chắn muốn xóa khách hàng '{txtFullName.Text}'?",
-                    "Xác nhận xóa",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question) != DialogResult.Yes)
-            {
-                return;
-            }
-
-            await AsyncUiHelper.RunAsync(this, async () =>
-            {
-                ServiceResult result = await _customerService.DeleteAsync(_selectedCustomerId.Value);
-                if (!result.Success)
-                {
-                    MessageBox.Show(this, result.Message, "Không thể xóa", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                await LoadCustomersAsync();
-                ClearCustomerForm();
-                MessageBox.Show(this, result.Message, "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }, btnCusAdd, btnCusUpdate, btnCusDelete);
+            if (!_selectedId.HasValue) { UiTheme.Msg(this, "Vui lòng chọn khách hàng cần xóa.", "Thông báo"); return; }
+            if (!UiTheme.Confirm(this, $"Bạn có chắc chắn muốn xóa khách hàng '{txtFullName.Text}'?", "Xác nhận xóa")) return;
+            await RunCrudAsync(() => _customerService.DeleteAsync(_selectedId.Value), true, "Không thể xóa");
         }
 
-        private void btnCusClear_Click(object? sender, EventArgs e) => ClearCustomerForm();
-
-        private async void btnSearchCustomer_Click(object? sender, EventArgs e)
-        {
-            await AsyncUiHelper.RunAsync(this, LoadCustomersAsync, btnSearchCustomer);
-        }
-
+        private void btnCusClear_Click(object? sender, EventArgs e) => ClearForm();
+        private async void btnSearchCustomer_Click(object? sender, EventArgs e) => await AsyncUiHelper.RunAsync(this, LoadCustomersAsync, btnSearchCustomer);
         private async void btnClearSearchCustomer_Click(object? sender, EventArgs e)
         {
             txtSearchCustomer.Clear();
             await AsyncUiHelper.RunAsync(this, LoadCustomersAsync, btnSearchCustomer, btnClearSearchCustomer);
         }
-
-        private async void txtSearchCustomer_KeyDown(object? sender, KeyEventArgs e)
+        private async void txtSearchCustomer_KeyDown(object? sender, KeyEventArgs e) // Enter để tìm nhanh
         {
-            if (e.KeyCode == Keys.Enter)
-            {
-                e.SuppressKeyPress = true;
-                await AsyncUiHelper.RunAsync(this, LoadCustomersAsync, btnSearchCustomer);
-            }
+            if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; await AsyncUiHelper.RunAsync(this, LoadCustomersAsync, btnSearchCustomer); }
         }
-
-        private void dgvRentalHistory_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
-        {
-            if (dgvRentalHistory.Columns[e.ColumnIndex].Name == "colHistoryStatus" && e.Value != null)
-            {
-                UiTheme.ApplyStatusBadgeStyle(e.CellStyle!, e.Value.ToString());
-            }
-        }
+        private void dgvRentalHistory_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e) => // Tô màu badge trạng thái đơn
+            UiTheme.FormatStatusColumn(dgvRentalHistory, e, "colHistoryStatus");
     }
 }

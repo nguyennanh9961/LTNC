@@ -1,90 +1,49 @@
+// [UI] [ASYNC] Helper thực thi async/await an toàn trên WinForms: chống xung đột DbContext, double-click & ObjectDisposedException
+using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
 namespace EquipmentRental.UI.Helpers;
 
-/// <summary>
-/// Hỗ trợ thực thi async/await trên WinForms: tuần tự hóa truy vấn theo từng Form để tránh xung đột DbContext/DataReader,
-/// đồng thời khóa nút bấm trong lúc truy vấn CSDL để tránh đơ giao diện và double-click.
-/// </summary>
 public static class AsyncUiHelper
 {
+    // Mỗi Form có 1 SemaphoreSlim riêng (ConditionalWeakTable tự giải phóng khi Form bị GC)
     private static readonly ConditionalWeakTable<Form, SemaphoreSlim> FormLocks = new();
 
-    public static async Task RunAsync(
-        Form owner,
-        Func<Task> action,
-        params Control[] controlsToLock)
+    public static async Task RunAsync(Form owner, Func<Task> action, params Control[] controlsToLock)
     {
-        if (owner.IsDisposed)
-        {
-            return;
-        }
+        if (owner.IsDisposed) return; // Form đã đóng thì không chạy
 
-        SemaphoreSlim gate = FormLocks.GetValue(owner, _ => new SemaphoreSlim(1, 1));
-        await gate.WaitAsync();
-
+        SemaphoreSlim gate = FormLocks.GetValue(owner, _ => new SemaphoreSlim(1, 1)); // Lấy/tạo khóa tuần tự (tối đa 1 truy vấn cùng lúc)
+        await gate.WaitAsync(); // Chờ truy vấn trước trên Form này chạy xong để tránh lỗi "open DataReader" của EF Core
         try
         {
-            if (owner.IsDisposed)
-            {
-                return;
-            }
-
-            bool[] previousEnabled = controlsToLock.Select(c => c.Enabled).ToArray();
-            Cursor previousCursor = owner.Cursor;
-
+            if (owner.IsDisposed) return; // Kiểm tra lại sau khi chờ khóa
+            bool[] prevEnabled = controlsToLock.Select(c => c.Enabled).ToArray(); // Lưu trạng thái Enabled ban đầu của các nút
+            Cursor prevCursor = owner.Cursor; // Lưu con trỏ chuột ban đầu
             try
             {
-                foreach (Control ctrl in controlsToLock)
-                {
-                    ctrl.Enabled = false;
-                }
-
-                owner.Cursor = Cursors.WaitCursor;
-                await action();
+                foreach (Control c in controlsToLock) c.Enabled = false; // Khóa nút chống double-click khi đang gọi DB
+                owner.Cursor = Cursors.WaitCursor; // Hiện đồng hồ cát báo đang tải
+                await action(); // Thực thi tác vụ async
             }
-            catch (Exception ex)
+            catch (Exception ex) when (!owner.IsDisposed && owner.IsHandleCreated) // Bắt lỗi khi Form vẫn còn sống
             {
-                if (owner.IsDisposed || !owner.IsHandleCreated)
-                {
-                    return;
-                }
-
-                string message = ex.InnerException != null
-                    ? $"{ex.Message}\nChi tiết: {ex.InnerException.Message}"
-                    : ex.Message;
-
-                MessageBox.Show(
-                    owner,
-                    $"Không thể hoàn thành thao tác:\n{message}",
-                    "Thông báo lỗi",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                string msg = ex.InnerException != null ? $"{ex.Message}\nChi tiết: {ex.InnerException.Message}" : ex.Message; // Kèm lỗi gốc SQL nếu có
+                UiTheme.Msg(owner, $"Không thể hoàn thành thao tác:\n{msg}", "Thông báo lỗi", MessageBoxIcon.Error);
             }
             finally
             {
-                if (!owner.IsDisposed)
-                {
-                    owner.Cursor = previousCursor;
-                }
+                if (!owner.IsDisposed) owner.Cursor = prevCursor; // Trả lại con trỏ bình thường
                 for (int i = 0; i < controlsToLock.Length; i++)
-                {
-                    if (!controlsToLock[i].IsDisposed)
-                    {
-                        controlsToLock[i].Enabled = previousEnabled[i];
-                    }
-                }
+                    if (!controlsToLock[i].IsDisposed) controlsToLock[i].Enabled = prevEnabled[i]; // Mở khóa lại các nút
             }
         }
         finally
         {
-            gate.Release();
+            gate.Release(); // Luôn nhả khóa SemaphoreSlim để tránh deadlock Form
         }
     }
 
-    public static bool IsInDesignMode(Control control)
-    {
-        return System.ComponentModel.LicenseManager.UsageMode == System.ComponentModel.LicenseUsageMode.Designtime
-               || (control.Site != null && control.Site.DesignMode);
-    }
+    public static bool IsInDesignMode(Control control) => // Tránh chạy truy vấn DB khi mở Form trong Visual Studio Designer
+        LicenseManager.UsageMode == LicenseUsageMode.Designtime || control.Site?.DesignMode == true;
 }

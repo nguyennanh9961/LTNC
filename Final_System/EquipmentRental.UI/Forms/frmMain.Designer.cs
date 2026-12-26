@@ -162,7 +162,7 @@ namespace EquipmentRental.UI.Forms
             this.btnNavReport.Padding = new System.Windows.Forms.Padding(20, 0, 12, 0);
             this.btnNavReport.Size = new System.Drawing.Size(240, 46);
             this.btnNavReport.TabIndex = 6;
-            this.btnNavReport.Text = "  Thống kê & Quá hạn";
+            this.btnNavReport.Text = "  Thống kê && Quá hạn";
             this.btnNavReport.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnNavReport.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnNavReport.UseVisualStyleBackColor = false;
@@ -184,7 +184,7 @@ namespace EquipmentRental.UI.Forms
             this.btnNavReturnRental.Padding = new System.Windows.Forms.Padding(20, 0, 12, 0);
             this.btnNavReturnRental.Size = new System.Drawing.Size(240, 46);
             this.btnNavReturnRental.TabIndex = 5;
-            this.btnNavReturnRental.Text = "  Trả đồ & Thanh toán";
+            this.btnNavReturnRental.Text = "  Trả đồ && Thanh toán";
             this.btnNavReturnRental.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnNavReturnRental.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnNavReturnRental.UseVisualStyleBackColor = false;
@@ -228,7 +228,7 @@ namespace EquipmentRental.UI.Forms
             this.btnNavCustomer.Padding = new System.Windows.Forms.Padding(20, 0, 12, 0);
             this.btnNavCustomer.Size = new System.Drawing.Size(240, 46);
             this.btnNavCustomer.TabIndex = 3;
-            this.btnNavCustomer.Text = "  Khách hàng & Lịch sử";
+            this.btnNavCustomer.Text = "  Khách hàng && Lịch sử";
             this.btnNavCustomer.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnNavCustomer.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnNavCustomer.UseVisualStyleBackColor = false;
@@ -250,7 +250,7 @@ namespace EquipmentRental.UI.Forms
             this.btnNavEquipment.Padding = new System.Windows.Forms.Padding(20, 0, 12, 0);
             this.btnNavEquipment.Size = new System.Drawing.Size(240, 46);
             this.btnNavEquipment.TabIndex = 2;
-            this.btnNavEquipment.Text = "  Thiết bị & Danh mục";
+            this.btnNavEquipment.Text = "  Thiết bị && Danh mục";
             this.btnNavEquipment.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnNavEquipment.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnNavEquipment.UseVisualStyleBackColor = false;
@@ -272,7 +272,7 @@ namespace EquipmentRental.UI.Forms
             this.btnNavDashboard.Padding = new System.Windows.Forms.Padding(20, 0, 12, 0);
             this.btnNavDashboard.Size = new System.Drawing.Size(240, 46);
             this.btnNavDashboard.TabIndex = 1;
-            this.btnNavDashboard.Text = "  Tổng quan & Tra cứu";
+            this.btnNavDashboard.Text = "  Tổng quan && Tra cứu";
             this.btnNavDashboard.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnNavDashboard.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnNavDashboard.UseVisualStyleBackColor = false;
@@ -378,7 +378,7 @@ namespace EquipmentRental.UI.Forms
             this.lblPageTitle.Name = "lblPageTitle";
             this.lblPageTitle.Size = new System.Drawing.Size(356, 25);
             this.lblPageTitle.TabIndex = 0;
-            this.lblPageTitle.Text = "Tổng quan & Tra cứu thiết bị khả dụng";
+            this.lblPageTitle.Text = "Tổng quan && Tra cứu thiết bị khả dụng";
             // 
             // pnlHost
             // 

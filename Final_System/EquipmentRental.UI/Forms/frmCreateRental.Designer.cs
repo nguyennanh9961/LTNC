@@ -647,7 +647,7 @@ namespace EquipmentRental.UI.Forms
             this.btnSaveRental.Name = "btnSaveRental";
             this.btnSaveRental.Size = new System.Drawing.Size(416, 42);
             this.btnSaveRental.TabIndex = 6;
-            this.btnSaveRental.Text = "Lập phiếu thuê & Ghi nhận tiền cọc";
+            this.btnSaveRental.Text = "Lập phiếu thuê && Ghi nhận tiền cọc";
             this.btnSaveRental.UseVisualStyleBackColor = false;
             this.btnSaveRental.Click += new System.EventHandler(this.btnSaveRental_Click);
             // 

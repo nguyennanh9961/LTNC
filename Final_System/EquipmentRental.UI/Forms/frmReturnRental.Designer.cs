@@ -468,7 +468,7 @@ namespace EquipmentRental.UI.Forms
             this.lblDetailsTitle.Name = "lblDetailsTitle";
             this.lblDetailsTitle.Size = new System.Drawing.Size(622, 24);
             this.lblDetailsTitle.TabIndex = 0;
-            this.lblDetailsTitle.Text = "2. Chi tiết Thiết bị trả & Phí hư hỏng";
+            this.lblDetailsTitle.Text = "2. Chi tiết Thiết bị trả && Phí hư hỏng";
             // 
             // pnlMidSpacer
             // 
@@ -517,7 +517,7 @@ namespace EquipmentRental.UI.Forms
             this.btnConfirmReturn.Name = "btnConfirmReturn";
             this.btnConfirmReturn.Size = new System.Drawing.Size(344, 40);
             this.btnConfirmReturn.TabIndex = 14;
-            this.btnConfirmReturn.Text = "Xác nhận Trả đồ & Tất toán";
+            this.btnConfirmReturn.Text = "Xác nhận Trả đồ && Tất toán";
             this.btnConfirmReturn.UseVisualStyleBackColor = false;
             this.btnConfirmReturn.Click += new System.EventHandler(this.btnConfirmReturn_Click);
             // 
@@ -695,7 +695,7 @@ namespace EquipmentRental.UI.Forms
             this.lblSettlementTitle.Name = "lblSettlementTitle";
             this.lblSettlementTitle.Size = new System.Drawing.Size(172, 19);
             this.lblSettlementTitle.TabIndex = 0;
-            this.lblSettlementTitle.Text = "3. Tính tiền & Tất toán";
+            this.lblSettlementTitle.Text = "3. Tính tiền && Tất toán";
             // 
             // errProvider
             // 

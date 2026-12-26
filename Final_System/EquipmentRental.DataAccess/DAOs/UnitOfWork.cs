@@ -1,98 +1,54 @@
+// [DATAACCESS] [TRANSACTION] [ASYNC] Triển khai UnitOfWork bọc IDbContextTransaction trên cùng 1 RentalDbContext
 using EquipmentRental.DataAccess.Data;
 using EquipmentRental.DataAccess.Interfaces;
 using Microsoft.EntityFrameworkCore.Storage;
 
 namespace EquipmentRental.DataAccess.DAOs;
 
-/// <summary>
-/// Triển khai UnitOfWork bọc RentalDbContext để điều phối Transaction (Begin/Commit/Rollback) cho nghiệp vụ đa bảng.
-/// </summary>
-public class UnitOfWork : IUnitOfWork
+public class UnitOfWork(RentalDbContext db) : IUnitOfWork // C# 12 primary constructor nhận RentalDbContext từ DI [DI]
 {
-    private readonly RentalDbContext _context;
-    private IDbContextTransaction? _currentTransaction;
+    private IDbContextTransaction? _tx; // Giao dịch SQL đang mở (null nếu chưa mở)
 
-    public UnitOfWork(RentalDbContext context)
+    public async Task BeginTransactionAsync(CancellationToken ct = default) => // Mở Transaction mới nếu chưa có
+        _tx ??= await db.Database.BeginTransactionAsync(ct);
+
+    public async Task CommitAsync(CancellationToken ct = default)
     {
-        _context = context ?? throw new ArgumentNullException(nameof(context));
-    }
-
-    public bool HasActiveTransaction => _currentTransaction != null;
-
-    public async Task BeginTransactionAsync(CancellationToken cancellationToken = default)
-    {
-        if (_currentTransaction != null)
-        {
-            return;
-        }
-
-        _currentTransaction = await _context.Database.BeginTransactionAsync(cancellationToken);
-    }
-
-    public async Task CommitAsync(CancellationToken cancellationToken = default)
-    {
-        if (_currentTransaction == null)
-        {
-            throw new InvalidOperationException("Không có Transaction nào đang mở để Commit.");
-        }
-
+        if (_tx == null) throw new InvalidOperationException("Không có Transaction nào đang mở để Commit."); // Guard tránh commit sai
         try
         {
-            await _context.SaveChangesAsync(cancellationToken);
-            await _currentTransaction.CommitAsync(cancellationToken);
+            await db.SaveChangesAsync(ct); // Đẩy toàn bộ thay đổi đa bảng xuống SQL trong cùng Transaction
+            await _tx.CommitAsync(ct); // Chốt giao dịch thành công (dữ liệu chính thức lưu vào DB)
         }
         catch
         {
-            await RollbackAsync(cancellationToken);
-            throw;
+            await RollbackAsync(ct); // Có bất kỳ lỗi nào thì hoàn tác toàn bộ thay đổi
+            throw; // Ném tiếp ngoại lệ để tầng Business bắt và trả ServiceResult.Fail
         }
         finally
         {
-            await DisposeTransactionAsync();
+            await DisposeTxAsync(); // Giải phóng tài nguyên Transaction dù thành công hay thất bại
         }
     }
 
-    public async Task RollbackAsync(CancellationToken cancellationToken = default)
+    public async Task RollbackAsync(CancellationToken ct = default)
     {
-        if (_currentTransaction == null)
-        {
-            return;
-        }
-
-        try
-        {
-            await _currentTransaction.RollbackAsync(cancellationToken);
-        }
+        if (_tx == null) return; // Không có giao dịch đang mở thì bỏ qua
+        try { await _tx.RollbackAsync(ct); } // Hoàn tác tất cả lệnh SQL đã chạy trong giao dịch
         finally
         {
-            await DisposeTransactionAsync();
+            await DisposeTxAsync(); // Đóng Transaction
+            db.ChangeTracker.Clear(); // Xóa cache entity bẩn để lần thao tác lại trên cùng Form không bị lỗi state cũ
         }
     }
 
-    public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    private async Task DisposeTxAsync() // Helper dọn dẹp _tx bất đồng bộ
     {
-        return _context.SaveChangesAsync(cancellationToken);
+        if (_tx == null) return;
+        await _tx.DisposeAsync(); // Giải phóng connection transaction
+        _tx = null; // Đặt lại về null
     }
 
-    private async Task DisposeTransactionAsync()
-    {
-        if (_currentTransaction != null)
-        {
-            await _currentTransaction.DisposeAsync();
-            _currentTransaction = null;
-        }
-    }
-
-    public void Dispose()
-    {
-        _currentTransaction?.Dispose();
-        _currentTransaction = null;
-        GC.SuppressFinalize(this);
-    }
-
-    public async ValueTask DisposeAsync()
-    {
-        await DisposeTransactionAsync();
-        GC.SuppressFinalize(this);
-    }
+    public void Dispose() { _tx?.Dispose(); _tx = null; GC.SuppressFinalize(this); } // Giải phóng đồng bộ (khi Scope đóng)
+    public async ValueTask DisposeAsync() { await DisposeTxAsync(); GC.SuppressFinalize(this); } // Giải phóng bất đồng bộ
 }

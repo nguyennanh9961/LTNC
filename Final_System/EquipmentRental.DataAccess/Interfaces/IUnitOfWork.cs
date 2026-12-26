@@ -1,17 +1,9 @@
+// [DATAACCESS] [TRANSACTION] [ASYNC] Hợp đồng điều phối Transaction dùng chung 1 RentalDbContext
 namespace EquipmentRental.DataAccess.Interfaces;
 
-/// <summary>
-/// Quản lý giao dịch (Transaction) và lưu thay đổi đồng bộ trên cùng một RentalDbContext.
-/// </summary>
 public interface IUnitOfWork : IAsyncDisposable, IDisposable
 {
-    bool HasActiveTransaction { get; }
-
-    Task BeginTransactionAsync(CancellationToken cancellationToken = default);
-
-    Task CommitAsync(CancellationToken cancellationToken = default);
-
-    Task RollbackAsync(CancellationToken cancellationToken = default);
-
-    Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
+    Task BeginTransactionAsync(CancellationToken ct = default); // Bắt đầu giao dịch SQL (Transaction)
+    Task CommitAsync(CancellationToken ct = default); // Lưu thay đổi và xác nhận Transaction (lỗi tự Rollback)
+    Task RollbackAsync(CancellationToken ct = default); // Hoàn tác toàn bộ thay đổi khi có lỗi
 }
